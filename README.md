@@ -17,11 +17,7 @@ npm run dev
 - **Cards and content:** `ProjectCard`, `FeatureCard`, `StatCard`, `QuoteCard`, `PriceCard`, `ArticleCard`.
 - **Feedback and status:** `ProgressMeter`, `NinjaLoader`, `Skeleton`, `Reveal`.
 - **Game UI:** `GameHUD`, `GameTile`, `CooldownSlot`, `KunaiIcon`.
-- **Ninja motifs:** `NinjaMask`, `Shuriken`, `Katana`, `BrushStroke`, `ToriiGate`, `PaperLantern`, `HankoStamp`.
-- **Background materials:** `SeigaihaPattern`, `AsanohaPattern`, `ShojiTexture`, `SumiBackdrop`, `WashiPaper`.
 - **Atmosphere and motion:** `BlossomField`, `NinjaAtmosphere`, `SmokeTrailCursor`, `CursorGlow`.
-
-The theme uses Void `#090909`, Charcoal `#171717`, Blood `#8E151B`, Washi `#C8BDAA`, and Stone `#77766E` as its core palette. Typography uses Noto Sans JP and Zen Kaku Gothic New for Japanese and body copy, Barlow Condensed and Oswald for display hierarchy, and Cormorant Garamond for editorial accents.
 
 The atmosphere components are opt-in. `BlossomField` accepts a petal count, and `NinjaAtmosphere` provides a configurable blossom layer. `SmokeTrailCursor` emits fading smoke puffs as the pointer moves and briefly increases density over links, buttons, and form controls. Effects turn off for coarse pointers or reduced motion and never capture pointer input. `Reveal` keeps content visible when reduced motion is requested.
 

@@ -205,44 +205,6 @@ export function NinjaAtmosphere({ blossoms = 20, className = '' }: { blossoms?: 
   return <BlossomField count={blossoms} className={className} />;
 }
 
-export function NinjaMask({ className = '', ...props }: React.SVGProps<SVGSVGElement>) {
-  return <svg className={`ninja-mask ${className}`} viewBox="0 0 120 100" role="img" aria-label="Ninja mask illustration" {...props}><path d="M14 24 60 10l46 14-9 41-22 23-15 5-15-5-22-23-9-41Z" fill="currentColor"/><path d="m22 41 27 5 11 12 11-12 27-5-8 17-19 9-11-8-11 8-19-9-8-17Z" fill="var(--ink,#090909)"/><path d="m20 29-10-12 20 8m70 4 10-12-20 8M40 76l20 10 20-10" fill="none" stroke="var(--blood,#8e151b)" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"/><path d="M28 48 49 51m43-3-21 3" stroke="var(--washi,#c8bdaa)" strokeWidth="3" strokeLinecap="round"/></svg>;
-}
-
-export function Shuriken({ className = '', spin = false, ...props }: React.SVGProps<SVGSVGElement> & { spin?: boolean }) {
-  return <svg className={`shuriken ${spin ? 'shuriken-spin' : ''} ${className}`} viewBox="0 0 100 100" role="img" aria-label="Shuriken illustration" {...props}><path d="M50 4 61 35 91 15 72 44 98 52 67 60 85 89 58 69 49 98 40 67 11 86 30 57 2 49 33 40 14 13 42 31 50 4Z" fill="currentColor"/><circle cx="50" cy="51" r="8" fill="var(--ink,#090909)"/><circle cx="50" cy="51" r="3" fill="var(--blood,#8e151b)"/></svg>;
-}
-
-export function Katana({ className = '', ...props }: React.SVGProps<SVGSVGElement>) {
-  return <svg className={`katana ${className}`} viewBox="0 0 180 42" role="img" aria-label="Katana illustration" {...props}><path d="M20 28 151 7q12-2 20 3-8 8-20 9L22 34Z" fill="var(--washi,#c8bdaa)"/><path d="M24 28 153 9" stroke="rgba(255,255,255,.65)" strokeWidth="2"/><path d="m17 22 9 14m-14-5 18-12" stroke="var(--blood,#8e151b)" strokeWidth="4" strokeLinecap="round"/><path d="M12 28 4 24m11 9-9 5m15-19-8-5" stroke="var(--stone,#77766e)" strokeWidth="3" strokeLinecap="round"/></svg>;
-}
-
-export function BrushStroke({ children, tone = 'blood', className = '' }: { children?: ReactNode; tone?: 'blood' | 'washi' | 'stone'; className?: string }) {
-  return <span className={`brush-stroke brush-${tone} ${className}`}>{children}</span>;
-}
-
-export function ToriiGate({ className = '' }: { className?: string }) {
-  return <span className={`torii-gate ${className}`} aria-hidden="true"><i className="torii-top" /><i className="torii-lintel" /><i className="torii-left" /><i className="torii-right" /><i className="torii-base" /></span>;
-}
-
-export function PaperLantern({ className = '' }: { className?: string }) {
-  return <span className={`paper-lantern ${className}`} aria-hidden="true"><i /><i /><i /><b /></span>;
-}
-
-export function HankoStamp({ text = '忍', className = '' }: { text?: string; className?: string }) {
-  return <span className={`hanko-stamp ${className}`} role="img" aria-label={`Hanko stamp: ${text}`}>{text}</span>;
-}
-
-type PatternProps = HTMLAttributes<HTMLDivElement>;
-function PatternSurface({ kind, className = '', children, ...props }: PatternProps & { kind: string }) {
-  return <div className={`pattern-surface pattern-${kind} ${className}`} {...props}>{children}</div>;
-}
-export function SeigaihaPattern(props: PatternProps) { return <PatternSurface kind="seigaiha" {...props} />; }
-export function AsanohaPattern(props: PatternProps) { return <PatternSurface kind="asanoha" {...props} />; }
-export function ShojiTexture(props: PatternProps) { return <PatternSurface kind="shoji" {...props} />; }
-export function SumiBackdrop(props: PatternProps) { return <PatternSurface kind="sumi" {...props} />; }
-export function WashiPaper(props: PatternProps) { return <PatternSurface kind="washi" {...props} />; }
-
 export function Marquee({ children, repeat = 4, reverse = false, className = '' }: { children: ReactNode; repeat?: number; reverse?: boolean; className?: string }) {
   return <div className={`marquee${reverse ? ' marquee-reverse' : ''} ${className}`} aria-label={typeof children === 'string' ? children : undefined}><div className="marquee-track" aria-hidden="true">{Array.from({ length: Math.max(2, repeat) }, (_, index) => <span key={index}>{children}<i>✳</i></span>)}</div></div>;
 }
