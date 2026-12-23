@@ -13,16 +13,15 @@ npm run dev
 
 ## Components
 
-- `SiteNav` — responsive primary navigation with configurable links and action.
-- `Hero` — editorial hero with configurable copy and calls to action.
-- `SectionHeading` — indexed section title and optional supporting copy.
-- `Container` and `Grid` — shared responsive layout primitives.
-- `ProjectCard` — linked project tile with three palette treatments.
-- `Reveal` — one-time viewport reveal that respects reduced motion.
-- `CursorGlow` — non-interactive desktop pointer atmosphere, disabled for coarse pointers and reduced motion.
-- `SiteFooter` — brand, contact link, and configurable navigation.
+- **Navigation and page structure:** `SiteNav`, `Hero`, `SectionHeading`, `SiteFooter`, `Container`, `Grid`, `BentoGrid`, `BentoItem`, `SplitSection`, `Marquee`.
+- **Cards and content:** `ProjectCard`, `FeatureCard`, `StatCard`, `QuoteCard`, `PriceCard`, `ArticleCard`.
+- **Feedback and status:** `ProgressMeter`, `NinjaLoader`, `Skeleton`, `Reveal`.
+- **Game UI:** `GameHUD`, `GameTile`, `CooldownSlot`, `KunaiIcon`.
+- **Atmosphere and motion:** `BlossomField`, `KunaiCursor`, `NinjaAtmosphere`, `CursorGlow`.
 
-Import the pieces you need from `src/components.tsx` and include `src/styles.css` once. Props and defaults are defined beside each component. All content remains in the document when motion is disabled.
+The atmosphere components are opt-in. `BlossomField` accepts a particle count, `KunaiCursor` accepts an enable flag and density, and `NinjaAtmosphere` combines both. Effects turn off for coarse pointers or reduced motion; blossom and kunai layers never capture pointer input. `Reveal` keeps content visible when reduced motion is requested.
+
+Import the pieces you need from `src/components.tsx` and include `src/styles.css` once. Props and defaults are defined beside each component. `src/App.tsx` is a live catalogue of layouts, cards, loading states, HUD elements, and atmosphere effects.
 
 ## Theme tokens
 
