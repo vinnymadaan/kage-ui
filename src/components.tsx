@@ -68,6 +68,57 @@ export function CursorGlow() {
   return <div ref={ref} className="cursor-glow" aria-hidden="true" />;
 }
 
+type SmokePuff = { id: number; x: number; y: number; driftX: number; driftY: number; size: number; alpha: number; duration: number };
+export function SmokeTrailCursor({ enabled = true, density = 1 }: { enabled?: boolean; density?: number }) {
+  const layer = useRef<HTMLDivElement>(null);
+  const [puffs, setPuffs] = useState<SmokePuff[]>([]);
+  useEffect(() => {
+    if (!enabled || window.matchMedia('(pointer: coarse), (prefers-reduced-motion: reduce)').matches) return;
+    const root = layer.current;
+    if (!root) return;
+    const timers = new Set<number>();
+    let serial = 0;
+    let lastSpawn = 0;
+    let previousX = 0;
+    let previousY = 0;
+    let hovering = false;
+    const isInteractive = (target: EventTarget | null) => target instanceof Element && Boolean(target.closest('a,button,[role="button"],input,textarea,select,[data-smoke-hover]'));
+    const pointerOver = (event: PointerEvent) => {
+      hovering = isInteractive(event.target);
+      root.classList.toggle('smoke-hover', hovering);
+    };
+    const move = (event: PointerEvent) => {
+      root.style.setProperty('--cursor-x', `${event.clientX}px`);
+      root.style.setProperty('--cursor-y', `${event.clientY}px`);
+      const now = performance.now();
+      const dx = event.clientX - previousX;
+      const dy = event.clientY - previousY;
+      previousX = event.clientX;
+      previousY = event.clientY;
+      const interval = hovering ? 20 : 37;
+      if (now - lastSpawn < interval || Math.hypot(dx, dy) < 2) return;
+      lastSpawn = now;
+      const amount = hovering ? Math.max(3, Math.min(6, Math.round(3 * density))) : 1;
+      const created: SmokePuff[] = Array.from({ length: amount }, () => {
+        const id = serial++;
+        const puff = { id, x: event.clientX - dx * (0.08 + Math.random() * 0.13) + (Math.random() - 0.5) * 8, y: event.clientY - dy * (0.08 + Math.random() * 0.13) + (Math.random() - 0.5) * 8, driftX: (Math.random() - 0.5) * 46, driftY: -12 - Math.random() * 38, size: 12 + Math.random() * (hovering ? 23 : 15), alpha: hovering ? 0.28 : 0.19, duration: 720 + Math.random() * 520 };
+        const timer = window.setTimeout(() => { setPuffs((current) => current.filter((item) => item.id !== id)); timers.delete(timer); }, puff.duration + 100);
+        timers.add(timer);
+        return puff;
+      });
+      setPuffs((current) => [...current.slice(-54), ...created]);
+    };
+    const leave = () => { root.classList.remove('smoke-hover'); hovering = false; };
+    const pointerOut = (event: PointerEvent) => { if (event.relatedTarget === null) leave(); };
+    document.addEventListener('pointerover', pointerOver, { passive: true });
+    document.addEventListener('pointermove', move, { passive: true });
+    document.addEventListener('pointerout', pointerOut, { passive: true });
+    window.addEventListener('blur', leave);
+    return () => { document.removeEventListener('pointerover', pointerOver); document.removeEventListener('pointermove', move); document.removeEventListener('pointerout', pointerOut); window.removeEventListener('blur', leave); timers.forEach((timer) => window.clearTimeout(timer)); };
+  }, [enabled, density]);
+  return <div className="smoke-cursor-layer" ref={layer} aria-hidden="true"><span className="smoke-cursor-dot" />{puffs.map((puff) => <span className="smoke-puff" key={puff.id} style={{ left: puff.x, top: puff.y, '--smoke-dx': `${puff.driftX}px`, '--smoke-dy': `${puff.driftY}px`, '--smoke-size': `${puff.size}px`, '--smoke-alpha': puff.alpha, '--smoke-duration': `${puff.duration}ms` } as React.CSSProperties} />)}</div>;
+}
+
 export function ProjectCard({ number, title, category, description, href = '#contact', visual = 'teal' }: {
   number: string; title: string; category: string; description: string; href?: string; visual?: 'teal' | 'red' | 'violet';
 }) {
