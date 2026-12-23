@@ -150,29 +150,54 @@ export function BlossomField({ count = 20, className = '' }: { count?: number; c
   return <div className={`blossom-field ${className}`} aria-hidden="true">{blossoms.map((petal, index) => <span className="blossom" key={index} style={{ left: petal.left, animationDelay: petal.delay, animationDuration: petal.duration, '--drift-x': petal.drift, '--petal-scale': petal.scale } as React.CSSProperties} />)}</div>;
 }
 
-type SlashHit = { id: number; x: number; y: number; angle: number; scale: number };
 export function SwordSlashCursor({ enabled = true, density = 1 }: { enabled?: boolean; density?: number }) {
-  const [slashes, setSlashes] = useState<SlashHit[]>([]);
-  const last = useRef({ x: 0, y: 0, time: 0 });
-  const id = useRef(0);
+  const element = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!enabled || window.matchMedia('(pointer: coarse), (prefers-reduced-motion: reduce)').matches) return;
-    const timers = new Set<number>();
+    const node = element.current;
+    if (!node) return;
+    let frame = 0;
+    let ready = false;
+    let x = -120;
+    let y = -120;
+    let angle = 0;
+    let targetX = x;
+    let targetY = y;
+    let targetAngle = 0;
+    let lastActive = 0;
+    let trailStrength = 0;
+    const easing = 0.2 * Math.max(0.55, Math.min(1.3, density));
+    const animate = () => {
+      const now = performance.now();
+      x += (targetX - x) * easing;
+      y += (targetY - y) * easing;
+      const angleDelta = ((targetAngle - angle + 540) % 360) - 180;
+      angle += angleDelta * easing;
+      const idleFor = now - lastActive;
+      trailStrength = idleFor < 100 ? Math.min(0.72, trailStrength + 0.1) : Math.max(0, trailStrength - 0.075);
+      node.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${angle}deg)`;
+      node.style.opacity = `${Math.min(1, trailStrength * 1.7)}`;
+      node.style.setProperty('--trail-strength', `${trailStrength}`);
+      if (idleFor < 340 || Math.hypot(targetX - x, targetY - y) > 0.5 || trailStrength > 0.01) frame = window.requestAnimationFrame(animate);
+      else frame = 0;
+    };
     const move = (event: PointerEvent) => {
       const now = performance.now();
-      const dx = event.clientX - last.current.x;
-      const dy = event.clientY - last.current.y;
-      if (Math.hypot(dx, dy) < 22 / Math.max(0.3, density) || now - last.current.time < 32) return;
-      last.current = { x: event.clientX, y: event.clientY, time: now };
-      const slash = { id: id.current++, x: event.clientX, y: event.clientY, angle: Math.atan2(dy, dx) * (180 / Math.PI), scale: 0.82 + Math.random() * 0.42 };
-      setSlashes((current) => [...current.slice(-10), slash]);
-      const timer = window.setTimeout(() => { setSlashes((current) => current.filter((item) => item.id !== slash.id)); timers.delete(timer); }, 520);
-      timers.add(timer);
+      const dx = event.clientX - targetX;
+      const dy = event.clientY - targetY;
+      if (Math.hypot(dx, dy) > 1) targetAngle = Math.atan2(dy, dx) * (180 / Math.PI);
+      targetX = event.clientX;
+      targetY = event.clientY;
+      lastActive = now;
+      if (!ready) { x = targetX; y = targetY; angle = targetAngle; ready = true; }
+      if (!frame) frame = window.requestAnimationFrame(animate);
     };
+    const leave = () => { lastActive = performance.now() - 160; };
     window.addEventListener('pointermove', move, { passive: true });
-    return () => { window.removeEventListener('pointermove', move); timers.forEach((timer) => window.clearTimeout(timer)); };
+    document.documentElement.addEventListener('pointerleave', leave);
+    return () => { window.removeEventListener('pointermove', move); document.documentElement.removeEventListener('pointerleave', leave); if (frame) window.cancelAnimationFrame(frame); };
   }, [enabled, density]);
-  return <div className="sword-slash-layer" aria-hidden="true">{slashes.map((slash) => <span className="sword-slash" key={slash.id} style={{ left: slash.x, top: slash.y, '--slash-angle': `${slash.angle}deg`, '--slash-scale': slash.scale } as React.CSSProperties}><i className="slash-blade" /><i className="slash-flash" />{[0, 1, 2, 3].map((spark) => <i className="slash-spark" key={spark} style={{ '--spark-angle': `${spark * 90 + 25}deg` } as React.CSSProperties} />)}</span>)}</div>;
+  return <div className="sword-cursor" ref={element} aria-hidden="true"><svg viewBox="0 0 104 22" focusable="false"><path className="sword-cursor-glow" d="M18 11 90 5l12 6-12 6-72-5Z" /><path className="sword-cursor-edge" d="M20 11 90 6l10 5-10 5-70-5Z" /><path className="sword-cursor-guard" d="m16 5 3 6-3 6M19 11 6 8m13 3L6 14" /></svg></div>;
 }
 
 /** @deprecated Use SwordSlashCursor for the sword combat pointer trail. */

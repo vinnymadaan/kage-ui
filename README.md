@@ -19,7 +19,7 @@ npm run dev
 - **Game UI:** `GameHUD`, `GameTile`, `CooldownSlot`, `KunaiIcon`.
 - **Atmosphere and motion:** `BlossomField`, `SwordSlashCursor`, `KunaiCursor` (compatibility alias), `NinjaAtmosphere`, `CursorGlow`.
 
-The atmosphere components are opt-in. `BlossomField` accepts a petal count, `SwordSlashCursor` accepts an enable flag and density, and `NinjaAtmosphere` combines both. The cursor effect draws short blade cuts and impact sparks along pointer movement. Effects turn off for coarse pointers or reduced motion; blossom and slash layers never capture pointer input. `Reveal` keeps content visible when reduced motion is requested.
+The atmosphere components are opt-in. `BlossomField` accepts a petal count, `SwordSlashCursor` accepts an enable flag and density, and `NinjaAtmosphere` combines both. The cursor effect uses one soft sword silhouette and a continuous trail that smoothly follows pointer direction. Effects turn off for coarse pointers or reduced motion; blossom and cursor layers never capture pointer input. `Reveal` keeps content visible when reduced motion is requested.
 
 Import the pieces you need from `src/components.tsx` and include `src/styles.css` once. Props and defaults are defined beside each component. `src/App.tsx` is a live catalogue of layouts, cards, loading states, HUD elements, and atmosphere effects.
 
