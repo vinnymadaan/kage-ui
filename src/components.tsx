@@ -150,9 +150,9 @@ export function BlossomField({ count = 20, className = '' }: { count?: number; c
   return <div className={`blossom-field ${className}`} aria-hidden="true">{blossoms.map((petal, index) => <span className="blossom" key={index} style={{ left: petal.left, animationDelay: petal.delay, animationDuration: petal.duration, '--drift-x': petal.drift, '--petal-scale': petal.scale } as React.CSSProperties} />)}</div>;
 }
 
-type KunaiParticle = { id: number; x: number; y: number; angle: number; scale: number };
-export function KunaiCursor({ enabled = true, density = 1 }: { enabled?: boolean; density?: number }) {
-  const [particles, setParticles] = useState<KunaiParticle[]>([]);
+type SlashHit = { id: number; x: number; y: number; angle: number; scale: number };
+export function SwordSlashCursor({ enabled = true, density = 1 }: { enabled?: boolean; density?: number }) {
+  const [slashes, setSlashes] = useState<SlashHit[]>([]);
   const last = useRef({ x: 0, y: 0, time: 0 });
   const id = useRef(0);
   useEffect(() => {
@@ -164,19 +164,22 @@ export function KunaiCursor({ enabled = true, density = 1 }: { enabled?: boolean
       const dy = event.clientY - last.current.y;
       if (Math.hypot(dx, dy) < 22 / Math.max(0.3, density) || now - last.current.time < 32) return;
       last.current = { x: event.clientX, y: event.clientY, time: now };
-      const particle = { id: id.current++, x: event.clientX, y: event.clientY, angle: Math.atan2(dy, dx) * (180 / Math.PI) + 90, scale: 0.7 + Math.random() * 0.45 };
-      setParticles((current) => [...current.slice(-12), particle]);
-      const timer = window.setTimeout(() => { setParticles((current) => current.filter((item) => item.id !== particle.id)); timers.delete(timer); }, 780);
+      const slash = { id: id.current++, x: event.clientX, y: event.clientY, angle: Math.atan2(dy, dx) * (180 / Math.PI), scale: 0.82 + Math.random() * 0.42 };
+      setSlashes((current) => [...current.slice(-10), slash]);
+      const timer = window.setTimeout(() => { setSlashes((current) => current.filter((item) => item.id !== slash.id)); timers.delete(timer); }, 520);
       timers.add(timer);
     };
     window.addEventListener('pointermove', move, { passive: true });
     return () => { window.removeEventListener('pointermove', move); timers.forEach((timer) => window.clearTimeout(timer)); };
   }, [enabled, density]);
-  return <div className="kunai-trail" aria-hidden="true">{particles.map((particle) => <span className="kunai-particle" key={particle.id} style={{ left: particle.x, top: particle.y, '--kunai-angle': `${particle.angle}deg`, '--kunai-scale': particle.scale } as React.CSSProperties}><KunaiIcon /></span>)}</div>;
+  return <div className="sword-slash-layer" aria-hidden="true">{slashes.map((slash) => <span className="sword-slash" key={slash.id} style={{ left: slash.x, top: slash.y, '--slash-angle': `${slash.angle}deg`, '--slash-scale': slash.scale } as React.CSSProperties}><i className="slash-blade" /><i className="slash-flash" />{[0, 1, 2, 3].map((spark) => <i className="slash-spark" key={spark} style={{ '--spark-angle': `${spark * 90 + 25}deg` } as React.CSSProperties} />)}</span>)}</div>;
 }
 
-export function NinjaAtmosphere({ blossoms = 20, kunai = true, className = '' }: { blossoms?: number; kunai?: boolean; className?: string }) {
-  return <><BlossomField count={blossoms} className={className} /><KunaiCursor enabled={kunai} /></>;
+/** @deprecated Use SwordSlashCursor for the sword combat pointer trail. */
+export function KunaiCursor(props: { enabled?: boolean; density?: number }) { return <SwordSlashCursor {...props} />; }
+
+export function NinjaAtmosphere({ blossoms = 20, swordSlashes = true, className = '' }: { blossoms?: number; swordSlashes?: boolean; className?: string }) {
+  return <><BlossomField count={blossoms} className={className} /><SwordSlashCursor enabled={swordSlashes} /></>;
 }
 
 export function Marquee({ children, repeat = 4, reverse = false, className = '' }: { children: ReactNode; repeat?: number; reverse?: boolean; className?: string }) {

@@ -1,11 +1,11 @@
 import { useEffect } from 'react';
-import { ArticleCard, BlossomField, BentoGrid, BentoItem, Container, CooldownSlot, CursorGlow, FeatureCard, GameHUD, GameTile, Grid, Hero, KunaiCursor, Marquee, NinjaLoader, PriceCard, ProgressMeter, ProjectCard, QuoteCard, Reveal, SectionHeading, SiteFooter, SiteNav, Skeleton, SplitSection, StatCard } from './components';
+import { ArticleCard, BlossomField, BentoGrid, BentoItem, Container, CooldownSlot, CursorGlow, FeatureCard, GameHUD, GameTile, Grid, Hero, Marquee, NinjaLoader, PriceCard, ProgressMeter, ProjectCard, QuoteCard, Reveal, SectionHeading, SiteFooter, SiteNav, Skeleton, SplitSection, StatCard, SwordSlashCursor } from './components';
 
 const links = [{ label: 'Work', href: '#work' }, { label: 'Approach', href: '#approach' }, { label: 'Contact', href: '#contact' }];
 
 export function App() {
   useEffect(() => { document.documentElement.classList.add('js-motion'); return () => document.documentElement.classList.remove('js-motion'); }, []);
-  return <><BlossomField count={22} /><KunaiCursor /><CursorGlow /><SiteNav links={links} /><main>
+  return <><BlossomField count={22} /><SwordSlashCursor /><CursorGlow /><SiteNav links={links} /><main>
     <Hero eyebrow="Independent digital craft" title={<>Move through<br /><em>the noise.</em></>} description="A shadow-born component system for people who make things with purpose. Quiet confidence, sharp details, and motion with meaning." primaryLabel="Explore the kit" secondaryLabel="See the approach" secondaryHref="#approach" />
     <section className="work-section" id="work"><Container><Reveal><SectionHeading index="01" eyebrow="Field notes / selected work" title="Made to leave a mark." >A small collection of digital places, built with patience and precision.</SectionHeading></Reveal>
       <Grid className="work-grid"><Reveal><ProjectCard number="01" category="Digital identity · 2025" title="Nightfall Studio" description="A cinematic home for a team shaping worlds after dark." visual="teal" /></Reveal><Reveal delay={100}><ProjectCard number="02" category="Portfolio · 2025" title="The quiet edge" description="An editorial portfolio where every detail earns its place." visual="red" /></Reveal><Reveal delay={180}><ProjectCard number="03" category="Product · 2024" title="Way of the blade" description="A focused interface for learning a craft, one step at a time." visual="violet" /></Reveal></Grid>
